@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "OnePage Focus"
+  },
+  "description": {
+    "message": "Keep just the search box on Bilibili and Xiaohongshu. Stay on your chosen tab when studying or chatting with AI."
+  },
+  "startFocus": {
+    "message": "Focus on this tab"
+  },
+  "endFocus": {
+    "message": "End focus"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "retry": {
+    "message": "Retry"
+  }
+}

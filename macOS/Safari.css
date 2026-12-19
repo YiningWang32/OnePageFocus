@@ -1,0 +1,262 @@
+/* 仅在 B 站首页的原生搜索框存在时隐藏信息流，搜索结果页不受影响。 */
+html:has(.bili-feed4 #nav-searchform .nav-search-input) {
+    background: #faf9fa !important;
+    @media (prefers-color-scheme: dark) {
+        background: #242426 !important;
+        --opf-field: #303033;
+        --opf-border: rgb(255 255 255 / 16%);
+        --opf-divider: rgb(255 255 255 / 20%);
+        --opf-text: #f5f5f5;
+        --opf-label: #58c9f4;
+        --opf-shadow: #0002;
+    }
+    overflow: hidden !important;
+}
+body:has(.bili-feed4 #nav-searchform .nav-search-input),
+#app:has(.bili-feed4 #nav-searchform .nav-search-input) {
+    min-width: 0 !important;
+    background: transparent !important;
+}
+body:has(.bili-feed4 #nav-searchform .nav-search-input) #app :is(
+    .bili-feed4 > :not(.bili-header),
+    .bili-header > :not(.bili-header__bar),
+    .bili-header__bar > :not(.center-search-container),
+    .center-search__bar > :not(#nav-searchform)
+) { display: none !important; }
+
+.bili-feed4:has(#nav-searchform .nav-search-input) :is(.bili-header, .bili-header__bar) {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+.bili-feed4:has(#nav-searchform .nav-search-input) .bili-header__bar::before,
+.bili-feed4:has(#nav-searchform .nav-search-input) .bili-header__bar::after {
+    display: none !important;
+}
+.bili-feed4 .bili-header .center-search-container:has(#nav-searchform) {
+    position: fixed !important;
+    top: 42% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: min(520px, 86vw) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+.bili-feed4 .bili-header .center-search-container .center-search__bar {
+    width: 100% !important;
+    max-width: none !important;
+}
+.bili-feed4 #nav-searchform {
+    -webkit-font-smoothing: antialiased !important;
+    height: 58px !important;
+    border: 1px solid var(--opf-border, #e6e2e5) !important;
+    border-radius: 22px !important;
+    padding: 0 60px 0 20px !important;
+    background: var(--opf-field, #fff) !important;
+    opacity: 1 !important;
+    box-shadow: 0 6px 24px var(--opf-shadow, #50233309) !important;
+}
+.bili-feed4 #nav-searchform:focus-within {
+    border-color: #00a1d6 !important;
+    box-shadow: 0 0 0 4px #00a1d610 !important;
+}
+.bili-feed4 #nav-searchform::before {
+    content: "哔哩哔哩" !important;
+    flex: none !important;
+    border-right: 1px solid var(--opf-divider, #ebe5e9) !important;
+    pointer-events: none !important;
+    font: 600 15px/20px system-ui !important;
+    color: var(--opf-label, #008dbc) !important;
+    padding-right: 14px !important;
+}
+.bili-feed4 #nav-searchform .nav-search-content {
+    background: transparent !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+}
+.bili-feed4 #nav-searchform .nav-search-input {
+    min-width: 0 !important;
+    background: transparent !important;
+    color: var(--opf-text, #262228) !important;
+    caret-color: #00a1d6 !important;
+    font: 400 17px/24px system-ui !important;
+}
+.bili-feed4 #nav-searchform .nav-search-input::placeholder { opacity: 0 !important; }
+body:has(.video-container-v1 #bilibili-player) #biliMainHeader .nav-search-input::placeholder { color: transparent !important; }
+.bili-feed4 #nav-searchform .nav-search-btn {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 14px !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    color: white !important;
+    background: #00a1d6 !important;
+}
+.bili-feed4 #nav-searchform .nav-search-btn svg { width: 15px !important; height: 15px !important; }
+
+/* 播放页只处理广告位，保留课程选集、简介、评论与普通推荐。 */
+.video-container-v1:has(#bilibili-player) :is(
+    #slide_ad, .slide-ad-exp, #bannerAd, .ad-report, .ad-floor-exp,
+    .video-card-ad-small, .right-bottom-banner, .left-banner, .strip-ad-inner,
+    .promo-banner, .video-page-card-small:has(.ad-icon, .creative-ad-icon, a[href*="//cm.bilibili.com/"])
+) { display: none !important; }
+
+/* 小红书发现页。保留原生输入框和搜索按钮，登录、笔记和搜索结果页沿用原布局。 */
+body:has(#app .feeds-page .channel-container):has(a[href*="creator.xiaohongshu.com"]):has(.input-box :is(textarea, input.search-input)) {
+    background: #faf9fa !important;
+    @media (prefers-color-scheme: dark) {
+        background: #242426 !important;
+        --opf-field: #303033;
+        --opf-border: rgb(255 255 255 / 16%);
+        --opf-divider: rgb(255 255 255 / 20%);
+        --opf-text: #f5f5f5;
+        --opf-label: #ff788e;
+        --opf-shadow: #0002;
+    }
+
+    & #app { visibility: hidden !important; }
+    & .feeds-page { overflow: hidden !important; }
+    & .feeds-page :is(.feeds-container, .note-item, .feeds-content__feed-layer) {
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+    & :is(.note-detail-mask, .login-container, .login-modal) { visibility: visible !important; }
+
+    /* 窄窗口的顶栏滤镜会让固定定位改为相对顶栏计算。 */
+    & :is(header, .ai-header-container, .header-container, .search-area-in-header):has(.input-box) {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+    & .input-box:has(:is(textarea, input.search-input)) {
+        visibility: visible !important;
+        position: fixed !important;
+        left: 50vw !important;
+        top: 42vh !important;
+        transform: translate(-50%, -50%) !important;
+        width: min(520px, 86vw) !important;
+        height: 58px !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+    & :is(.floating-btn-sets, .nio-btn-sets, .wendian-btn, .xhs-skill-capsule-row,
+          .sug-container-wrapper, .sug-pad, .suggestion-section, .ai-dropdown-panel,
+          .hotspot-tag, .single-line-left, .ai-input-action-btn, .xhs-skill-capsule) {
+        display: none !important;
+    }
+    & .input-box .textarea-container {
+        padding: 0 14px 0 20px !important;
+        height: 58px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+    & .input-box .textarea-wrapper {
+        flex: 1 !important;
+        min-width: 0 !important;
+        height: 24px !important;
+    }
+    & .input-box textarea {
+        background: transparent !important;
+        padding: 0 !important;
+        height: 24px !important;
+        line-height: 24px !important;
+    }
+    & .input-box .bottom-box {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    & .input-box .submit-button-wrapper {
+        background: #ff3653 !important;
+        opacity: 1 !important;
+    }
+    & .input-box :is(.textarea-container, input.search-input) {
+        background: var(--opf-field, #fff) !important;
+        border: 1px solid var(--opf-border, #e6e2e5) !important;
+        border-radius: 22px !important;
+        box-shadow: 0 6px 24px var(--opf-shadow, #50233309) !important;
+    }
+    & .input-box :is(.textarea-container:focus-within, input.search-input:focus) {
+        border-color: #ff7186 !important;
+        box-shadow: 0 0 0 4px #ff244210 !important;
+    }
+    & .input-box :is(textarea, input.search-input) {
+        color: var(--opf-text, #262228) !important;
+        caret-color: #ff2442 !important;
+        font-size: 17px !important;
+    }
+    & .input-box :is(textarea, input.search-input)::placeholder { color: transparent !important; }
+    & .input-box .textarea-container::before,
+    & .input-box:has(> input.search-input)::before {
+        content: "小红书" !important;
+        flex: none !important;
+        font: 600 15px/20px system-ui !important;
+        color: var(--opf-label, #ed2746) !important;
+        padding-right: 14px !important;
+        margin-right: 14px !important;
+        border-right: 1px solid var(--opf-divider, #ebe5e9) !important;
+        pointer-events: none !important;
+    }
+    /* 单行搜索框没有 textarea-container，品牌字放在输入框外层。 */
+    & .input-box:has(> input.search-input) {
+        &::before {
+            position: absolute !important;
+            left: 21px !important;
+            top: 19px !important;
+            z-index: 1 !important;
+        }
+        & > input.search-input {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            height: 58px !important;
+            padding: 0 60px 0 95px !important;
+        }
+        & > .input-button {
+            top: 50% !important;
+            right: 15px !important;
+            transform: translateY(-50%) !important;
+            height: 32px !important;
+        }
+        & .search-icon:has(.standard-search-icon) {
+            position: relative !important;
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 50% !important;
+            background: #ff3653 !important;
+            & .standard-search-icon { opacity: 0 !important; }
+            &::before, &::after {
+                content: "";
+                position: absolute;
+                pointer-events: none;
+            }
+            &::before {
+                box-sizing: border-box;
+                left: 9px;
+                top: 9px;
+                width: 12px;
+                height: 12px;
+                border: 1.5px solid white;
+                border-radius: 50%;
+            }
+            &::after {
+                left: 18px;
+                top: 20px;
+                width: 6px;
+                height: 1.5px;
+                border-radius: 1px;
+                transform: rotate(45deg);
+                background: white;
+            }
+        }
+    }
+    & .input-box :is(.single-line-search-btn, .search-icon) { color: #ff2442 !important; }
+}

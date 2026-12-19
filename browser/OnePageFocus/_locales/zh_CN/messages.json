@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "一页专注"
+  },
+  "description": {
+    "message": "让 B 站和小红书首页只留下搜索框。在 ChatGPT、网课或任意学习页开启专注，切换标签时自动回到这一页。"
+  },
+  "startFocus": {
+    "message": "专注当前标签页"
+  },
+  "endFocus": {
+    "message": "结束专注"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "retry": {
+    "message": "重试"
+  }
+}
