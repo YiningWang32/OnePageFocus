@@ -19,6 +19,7 @@ async function render(toggle = false) {
       if (active) await session.remove(key);
       else await session.set({[key]: tab.id});
       active = !active;
+      if (active) window.close();
     }
     button.setAttribute('aria-pressed', String(active));
     button.textContent = message(active ? 'endFocus' : 'startFocus');
