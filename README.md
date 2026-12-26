@@ -1,38 +1,52 @@
 <p align="center">
   <img src="browser/OnePageFocus/icons/128.png" width="64" alt="">
 </p>
-<h1 align="center">一页专注 · OnePage Focus</h1>
-<p align="center">留一页，专心学。</p>
+<h1 align="center">OnePage Focus</h1>
+<p align="center">Go straight to search. Stay on the tab you chose.</p>
 <p align="center">
-  <a href="https://github.com/YiningWang32/OnePageFocus/releases/latest/download/OnePageFocus-Chrome-Edge.zip">下载 Chrome / Edge 版</a>
-  · <a href="macOS/README.md">在 Mac 上使用 Safari 版</a>
+  <a href="https://github.com/YiningWang32/OnePageFocus/releases/latest/download/OnePageFocus-Chrome-Edge.zip">Download for Chrome or Edge</a>
+  · <a href="#safari-on-mac">Safari on Mac</a>
+  · <a href="README.zh-CN.md">中文说明</a>
 </p>
 
-期末复习时，我打开 B 站想搜一节概率课。还没来得及打字，就被首页的视频吸引走了。
+During finals, I opened Bilibili to look up a probability lecture. A recommendation caught my eye before I could type a single word. I wanted to keep the lectures and lose the feed.
 
-所以我把首页变成了这样。
+Here’s what the homepage looks like with OnePage Focus.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/search-dark.png">
-    <img src="docs/search-light.png" width="520" alt="B 站首页只留下搜索框，正在搜索条件概率">
+    <img src="docs/search-light.png" width="520" alt="A single search box on Bilibili with the Chinese term for conditional probability">
   </picture>
 </p>
 
-**先搜，再看。** B 站和小红书的电脑网页版首页只留搜索框。搜索结果照常显示，B 站课程选集和播放控件也都保留，部分广告位会隐藏。
+## Two ways to use it
 
-**切走了，自动回来。** 打开网课、ChatGPT 对话或任意网页，点「专注当前标签页」。在同一窗口切换或新建标签时，你会自动回到这一页，其他标签都还在。
+**Search without the feed.** The desktop homepages of Bilibili and Xiaohongshu open with just a search box. Search results, Bilibili episode lists and playback controls stay available. The extension also hides some ad placements.
 
-## 安装到 Chrome 或 Edge
+**Stay on one tab.** Open a lecture, an AI chat or any other page and select **Focus on this tab**. If you switch tabs or open a new one in that window, the browser takes you back. Your other tabs stay open.
 
-1. [下载安装包](https://github.com/YiningWang32/OnePageFocus/releases/latest/download/OnePageFocus-Chrome-Edge.zip)，解压到固定位置。图文说明在 `Start.html` 里。
-2. 在地址栏输入 `chrome://extensions` 或 `edge://extensions`，开启「开发者模式」。已装旧版请先停用。
-3. 点「加载已解压的扩展程序」，选中含有 `manifest.json` 的 `OnePageFocus` 文件夹。将扩展固定到工具栏，刷新已打开的网页。
+Select **End focus** when you need to look something up. You can still follow links in the focused tab and use other windows.
 
-首页精简会自动生效。想切到别的标签查资料，点「结束专注」即可。你也可以直接打开另一个窗口，或在当前标签内访问其他网址。
+## Install on Chrome or Edge
 
-## 隐私
+1. [Download the ZIP](https://github.com/YiningWang32/OnePageFocus/releases/latest/download/OnePageFocus-Chrome-Edge.zip) and unzip it somewhere you can leave it. The archive includes an illustrated guide in `Start.html`.
+2. Open `chrome://extensions` or `edge://extensions`. Turn on **Developer mode** and disable any older copy of OnePage Focus.
+3. Choose **Load unpacked** and select the `OnePageFocus` folder containing `manifest.json`. Pin the extension and refresh any open Bilibili or Xiaohongshu pages.
 
-一页专注在本机运行。扩展只在本次浏览器会话里暂存窗口和标签编号，只在 B 站与小红书加载样式。它不读取聊天内容，也不上传搜索词或浏览记录。
+The simpler homepages appear automatically. Tab focus starts only when you choose it.
 
-[MIT 许可证](LICENSE)
+## Safari on Mac
+
+The stylesheet and menu bar app work independently.
+
+- **Search only.** Save [Safari.css](https://github.com/YiningWang32/OnePageFocus/releases/latest/download/Safari.css) in a permanent location. In Safari, open **Settings → Advanced → Style sheet → Other** and choose the file. Refresh the homepage. To undo this, restore your previous stylesheet.
+- **Tab focus.** Install the Xcode Command Line Tools, [download and unzip the source](https://github.com/YiningWang32/OnePageFocus/archive/refs/heads/main.zip) and run `sh macOS/src/build.sh` from the project root. Open `macOS/一页专注.app`, select a Safari tab and choose **专注 → 专注当前标签页** in the menu bar. Allow Safari control when prompted. Choose **结束专注** to stop.
+
+The Mac app tracks the web process and tab position. Avoid dragging tabs that share a process. If a reload ends focus, start it again. [Mac instructions in Chinese](macOS/README.md)
+
+## Privacy
+
+The Chrome and Edge extension keeps window and tab IDs in session storage and applies styles only on Bilibili and Xiaohongshu. It runs locally, does not read your chats and does not upload searches or browsing history.
+
+[MIT license](LICENSE)
